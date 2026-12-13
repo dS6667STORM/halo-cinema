@@ -2,17 +2,6 @@
   "name": "halo-cinema",
   "private": true,
   "type": "module",
-  "scripts": {
-    "setup": "node scripts/setup.mjs",
-    "deploy": "npm run setup && wrangler deploy",
-    "dev": "npm run setup && wrangler dev",
-    "wisp": "node server/wisp.js"
-  },
-  "dependencies": {
-    "@mercuryworkshop/bare-mux": "latest",
-    "@mercuryworkshop/epoxy-transport": "latest",
-    "@mercuryworkshop/scramjet": "latest",
-    "wisp-server-node": "latest"
-  },
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
   "devDependencies": { "wrangler": "latest" }
 }
