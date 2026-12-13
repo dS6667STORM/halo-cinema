@@ -1,4 +1,4 @@
-/* Halo Pro: premium cinematic layer. Loads after halo.css. UI only; Scramjet files untouched. */
+/* Halo Pro: premium cinematic layer. Loads after halo.css. UI only. */
 :root{--hp-bg:#07070b;--hp-s1:#101018;--hp-s2:#171722;--hp-line:rgba(255,255,255,.09);--hp-a1:#8b5cf6;--hp-a2:#3b82f6;--hp-grad:linear-gradient(120deg,var(--hp-a1),var(--hp-a2));--hp-r:14px;--hp-ease:cubic-bezier(.22,.8,.24,1)}
 body#siteBody,body#siteBody.light-mode{--background:var(--hp-bg);--card:var(--hp-s1);--secondary:var(--hp-s2);--primary:var(--hp-a1);--border:var(--hp-line);--mb-bg:var(--hp-bg);--mb-surface:var(--hp-s1);--mb-surface-2:var(--hp-s2);--mb-accent:var(--hp-a1);--mb-accent-2:var(--hp-a2);background:radial-gradient(1200px 600px at 85% -10%,rgba(139,92,246,.10),transparent 60%),var(--hp-bg)!important}
 body#siteBody :focus-visible{outline:2px solid var(--hp-a2);outline-offset:3px;border-radius:8px}
@@ -65,13 +65,6 @@ body#siteBody .settings-card{background:var(--hp-s1)!important;border:1px solid 
 body#siteBody .toast{background:rgba(23,23,34,.95)!important;border:1px solid var(--hp-line)!important;border-radius:14px!important;backdrop-filter:blur(14px)}
 body#siteBody .footer{border-top:1px solid var(--hp-line);background:transparent}
 
-/* Scramjet status badge */
-#haloScram{display:inline-flex;align-items:center;gap:8px;margin:14px auto 0;padding:7px 14px;border-radius:999px;font:600 12px 'Inter',sans-serif;color:#cfcfe0;background:rgba(255,255,255,.05);border:1px solid var(--hp-line)}
-#haloScram i{width:8px;height:8px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 0 rgba(245,158,11,.6);animation:hpPulse 1.8s infinite}
-#haloScram.ready i{background:#22c55e;animation:none}
-#haloScram.off i{background:#ef4444;animation:none}
-#haloScram b{background:var(--hp-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.footer #haloScram{display:flex;width:max-content}
 
 /* Mobile */
 @media(max-width:768px){
