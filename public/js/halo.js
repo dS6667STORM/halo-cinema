@@ -60,22 +60,12 @@
   onScroll();
 })();
 
-/* Scramjet status badge: shows live proxy state (reads proxy.js, does not modify it). */
+/* Cleanup: unregister any old service worker left from the proxy days. */
 (function () {
-  var d = document, cfg = window.HALO_PROXY || {};
-  var el = d.createElement('div');
-  el.id = 'haloScram'; el.setAttribute('role', 'status');
-  el.innerHTML = '<i aria-hidden="true"></i><span>Powered by <b>Scramjet</b> <span id="haloScramState"></span></span>';
-  var host = d.querySelector('.footer') || d.body;
-  host.appendChild(el);
-  function set(cls, txt) { el.className = cls; d.getElementById('haloScramState').textContent = txt; }
-  if (!cfg.enabled) return set('off', '\u00b7 off');
-  if (/YOUR-WISP-HOST/.test(cfg.wisp || '')) return set('off', '\u00b7 set Wisp URL in proxy-config.js');
-  set('', '\u00b7 connecting\u2026');
-  var n = 0, t = setInterval(function () {
-    if (typeof window.haloProxyUrl === 'function') { clearInterval(t); set('ready', '\u00b7 active'); }
-    else if (++n > 40) { clearInterval(t); set('off', '\u00b7 unavailable'); }
-  }, 500);
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.getRegistrations().then(function (regs) {
+    regs.forEach(function (r) { r.unregister(); });
+  }).catch(function () {});
 })();
 
 /* Pro UI extras: scroll progress, back-to-top, "/" focuses search. UI only. */
